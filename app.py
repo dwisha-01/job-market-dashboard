@@ -59,7 +59,7 @@ if failed:
     st.warning("Not updated in the last run: " + ", ".join(failed))
 
 
-def bars(series, unit, suffix=""):
+def bars(series, unit, key, suffix=""):
     s = series[::-1]
     fig = go.Figure(go.Bar(
         x=s.values, y=s.index, orientation="h", marker=dict(color=BLUE, cornerradius=4),
@@ -67,7 +67,7 @@ def bars(series, unit, suffix=""):
         hovertemplate="%{y}: %{x:,.0f}" + suffix + f" {unit}<extra></extra>"))
     fig.update_layout(height=60 + 32 * len(s), margin=dict(l=0, r=40, t=8, b=8), bargap=0.35,
                       xaxis=dict(visible=False), yaxis=dict(ticksuffix="  "))
-    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", key=key, config={"displayModeBar": False})
 
 
 f1, f2, f3 = st.columns(3)
@@ -109,10 +109,10 @@ with overview:
     a, b = st.columns(2)
     with a:
         st.subheader("Open jobs by city")
-        bars(now.city.value_counts().head(10), "jobs")
+        bars(now.city.value_counts().head(10), "jobs", "city")
     with b:
         st.subheader("Open jobs by company")
-        bars(now.company.value_counts().head(10), "jobs")
+        bars(now.company.value_counts().head(10), "jobs", "company")
     st.subheader("Years of experience asked for")
     stated = now.min_years.dropna()
     if stated.empty:
@@ -127,7 +127,7 @@ with overview:
             cliponaxis=False, hovertemplate="%{x} years: %{y} jobs<extra></extra>"))
         fig.update_layout(height=280, margin=dict(l=0, r=16, t=16, b=8), bargap=0.35, yaxis=dict(visible=False),
                           xaxis=dict(type="category", title="Minimum years"))
-        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(fig, width="stretch", key="experience", config={"displayModeBar": False})
     st.subheader("Open jobs over time")
     days = sorted(runs.run_date.unique())
     if len(days) < 3:
@@ -140,13 +140,13 @@ with overview:
         fig.update_layout(height=280, margin=dict(l=0, r=16, t=8, b=8), hovermode="x",
                           yaxis=dict(rangemode="tozero", gridcolor="#e8e8e5"),
                           xaxis=dict(showgrid=False, tickformat="%d %b"))
-        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(fig, width="stretch", key="over_time", config={"displayModeBar": False})
 
 with skill_tab:
     st.subheader("Skills asked for most")
     if with_skills:
         st.caption(f"Share of the {with_skills:,} open jobs that name at least one tracked skill.")
-        bars(listed.skill.value_counts().head(15) / with_skills * 100, "of jobs", "%")
+        bars(listed.skill.value_counts().head(15) / with_skills * 100, "of jobs", "skills", "%")
     else:
         st.info("None of these jobs name a tracked skill.")
     share, counts = skills_by_role(now, skills)
@@ -160,7 +160,7 @@ with skill_tab:
             texttemplate="%{z:.0f}%", textfont=dict(color="#1f1f1f"), hovertemplate="%{y} in %{x}: %{z:.0f}%<extra></extra>"))
         fig.update_layout(height=80 + 34 * len(share), margin=dict(l=0, r=0, t=8, b=8),
                           yaxis=dict(autorange="reversed", ticksuffix="  "), xaxis=dict(side="top"))
-        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(fig, width="stretch", key="skills_by_role", config={"displayModeBar": False})
 
 with trend_tab:
     trend, n_new, n_old = skill_trend(view, skills[skills.job_id.isin(view.job_id)], last_run)
@@ -184,7 +184,7 @@ with trend_tab:
                           xaxis=dict(visible=False), yaxis=dict(ticksuffix="  "))
         st.caption("Change in share of jobs, in percentage points. Blue is growing, red is fading, "
                    "grey could be chance or one company's hiring.")
-        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(fig, width="stretch", key="trend", config={"displayModeBar": False})
         with st.expander("See every skill"):
             st.dataframe(trend, hide_index=True, width="stretch", column_config={
                 "skill": "Skill", "recent_pct": "Recent %", "older_pct": "Older %", "change": "Change (points)",
@@ -202,7 +202,7 @@ with learn:
         st.info("No single skill adds more matches. Try a lower match level.")
     else:
         st.caption("Extra jobs you'd match by learning one more skill")
-        bars(nxt.set_index("skill").extra_jobs, "extra jobs")
+        bars(nxt.set_index("skill").extra_jobs, "extra jobs", "next_skill")
 
 with apply_tab:
     a, b = st.columns(2)
@@ -219,7 +219,7 @@ with apply_tab:
         st.info("None right now. Raise the years, or add Software Engineer and Other under Role to see internships.")
     else:
         st.markdown("**Companies with the most jobs at your level**")
-        bars(pool.company.value_counts().head(8), "jobs")
+        bars(pool.company.value_counts().head(8), "jobs", "apply_company")
         st.markdown("**Best matches first**")
         best = pool.merge(ranked[["job_id", "match", "have", "needed", "missing"]], on="job_id", how="left")
         best = best.sort_values(["match", "have", "posted_date"], ascending=False, na_position="last")
