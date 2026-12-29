@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["jobs","job_skills","skill_trend","daily_open_jobs","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table jobs
+ref table job_skills
+ref table skill_trend
+ref table daily_open_jobs
+ref table my_skills
+
+ref cultureInfo en-US
+

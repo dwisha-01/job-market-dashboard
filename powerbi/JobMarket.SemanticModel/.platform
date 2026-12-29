@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "JobMarket"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d74f7889-0211-496f-af5b-c0b8fc772a9a"
+  }
+}

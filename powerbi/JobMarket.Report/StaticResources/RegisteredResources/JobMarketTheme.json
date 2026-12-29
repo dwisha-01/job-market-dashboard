@@ -1,0 +1,17 @@
+{
+  "name": "Job Market",
+  "dataColors": [
+    "#2a78d6",
+    "#1baf7a",
+    "#e8a33d",
+    "#d64545",
+    "#7a5cc7",
+    "#a3a3a0"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#2b2b2b",
+  "tableAccent": "#2a78d6",
+  "good": "#1baf7a",
+  "neutral": "#a3a3a0",
+  "bad": "#d64545"
+}

@@ -1,0 +1,5 @@
+relationship jobs_to_skills
+	crossFilteringBehavior: bothDirections
+	fromColumn: job_skills.job_id
+	toColumn: jobs.job_id
+

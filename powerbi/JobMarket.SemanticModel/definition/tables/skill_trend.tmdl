@@ -1,0 +1,58 @@
+table skill_trend
+	lineageTag: 79c09185-1e30-4a3f-abca-d00d9acd0b9e
+
+	column skill
+		dataType: string
+		lineageTag: c6364756-070a-4d84-a8fc-fd7e36663106
+		summarizeBy: none
+		sourceColumn: skill
+
+	column recent_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: a6e33a45-4964-4140-a889-1ab10ee66007
+		summarizeBy: none
+		sourceColumn: recent_pct
+
+	column older_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: b8cc251d-1fa0-4578-acbe-86f4278a9ee0
+		summarizeBy: none
+		sourceColumn: older_pct
+
+	column change
+		dataType: double
+		formatString: 0.0
+		lineageTag: ad287913-fcf0-431b-a205-91ff35de9cca
+		summarizeBy: none
+		sourceColumn: change
+
+	column mentions
+		dataType: int64
+		lineageTag: 0920e16e-74c3-4a29-823d-dba5056424c2
+		summarizeBy: none
+		sourceColumn: mentions
+
+	column signal
+		dataType: string
+		lineageTag: 38eb1af2-88bd-4ccf-be7b-26874ce7e9d2
+		summarizeBy: none
+		sourceColumn: signal
+
+	column role
+		dataType: string
+		lineageTag: 3ad28d55-9b57-4582-ba6c-26149e1822aa
+		summarizeBy: none
+		sourceColumn: role
+
+	partition skill_trend = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\skill_trend.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"skill", type text}, {"recent_pct", type number}, {"older_pct", type number}, {"change", type number}, {"mentions", Int64.Type}, {"signal", type text}, {"role", type text}}, "en-US")
+				in
+				    Typed
+

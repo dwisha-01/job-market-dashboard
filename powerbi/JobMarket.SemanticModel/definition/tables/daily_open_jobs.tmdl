@@ -1,0 +1,34 @@
+table daily_open_jobs
+	lineageTag: 0bcd97f1-5b09-4d8f-93f2-951955c51fcf
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 81cf9e3b-79e1-4da7-889d-3b95457ca32a
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column role
+		dataType: string
+		lineageTag: 16563f34-14c2-41b4-b639-e999da44dcc1
+		summarizeBy: none
+		sourceColumn: role
+
+	column open_jobs
+		dataType: int64
+		lineageTag: dff51ffe-28ef-452f-a22d-742d402ed3fb
+		summarizeBy: none
+		sourceColumn: open_jobs
+
+	partition daily_open_jobs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\daily_open_jobs.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"role", type text}, {"open_jobs", Int64.Type}}, "en-US")
+				in
+				    Typed
+

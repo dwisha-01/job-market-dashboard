@@ -1,0 +1,60 @@
+// Formulas used in JobMarket.pbix
+
+Open Jobs = CALCULATE(COUNTROWS(jobs), jobs[is_open] = 1)
+
+Fresher Jobs = CALCULATE([Open Jobs], jobs[level] = "Fresher")
+
+Fresher % = DIVIDE([Fresher Jobs] + 0, [Open Jobs])
+
+Companies Hiring = CALCULATE(DISTINCTCOUNT(jobs[company]), jobs[is_open] = 1)
+
+Jobs With Skill = CALCULATE(DISTINCTCOUNT(job_skills[job_id]), jobs[is_open] = 1)
+
+Skill Share % = DIVIDE([Jobs With Skill], CALCULATE([Jobs With Skill], REMOVEFILTERS(job_skills[skill])))
+
+Extra Jobs If Learned =
+VAR _Level = 0.6
+VAR _Mine = VALUES(my_skills[skill])
+VAR _Skill = SELECTEDVALUE(job_skills[skill])
+VAR _Jobs = CALCULATETABLE(VALUES(job_skills[job_id]), jobs[is_open] = 1)
+RETURN
+IF(
+    NOT ISBLANK(_Skill) && NOT (_Skill IN _Mine),
+    COUNTROWS(
+        FILTER(
+            _Jobs,
+            VAR _Needed = CALCULATE(COUNTROWS(job_skills), REMOVEFILTERS(job_skills[skill]))
+            VAR _Have = CALCULATE(COUNTROWS(job_skills), REMOVEFILTERS(job_skills[skill]), TREATAS(_Mine, job_skills[skill]))
+            RETURN DIVIDE(_Have, _Needed) < _Level && DIVIDE(_Have + 1, _Needed) >= _Level
+        )
+    )
+)
+
+Skill Match % =
+VAR _Mine = VALUES(my_skills[skill])
+VAR _Needed = COUNTROWS(job_skills)
+VAR _Have = CALCULATE(COUNTROWS(job_skills), KEEPFILTERS(TREATAS(_Mine, job_skills[skill])))
+RETURN IF(HASONEVALUE(jobs[job_id]) && _Needed > 0, DIVIDE(_Have + 0, _Needed))
+
+Skills To Add =
+VAR _Mine = VALUES(my_skills[skill])
+VAR _Missing = FILTER(VALUES(job_skills[skill]), NOT (job_skills[skill] IN _Mine))
+RETURN
+IF(
+    HASONEVALUE(jobs[job_id]),
+    IF(
+        COUNTROWS(job_skills) = 0,
+        "No skills listed",
+        IF(COUNTROWS(_Missing) = 0, "Nothing", CONCATENATEX(_Missing, job_skills[skill], ", ", job_skills[skill]))
+    )
+)
+
+Change Size = MAXX(skill_trend, ABS(skill_trend[change]))
+
+Last Updated = "Data as of " & FORMAT(MAX(jobs[last_seen]), "d mmm yyyy")
+
+// Calculated column on jobs
+fits_beginner = IF(jobs[is_open] = 1 && jobs[level] <> "Senior" && (ISBLANK(jobs[min_years]) || jobs[min_years] <= 2) && jobs[posted_date] >= MAX(jobs[last_seen]) - 90, "Yes", "No")
+
+// Calculated table
+my_skills = DISTINCT(job_skills[skill])

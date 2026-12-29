@@ -1,0 +1,14 @@
+table my_skills
+	lineageTag: 53441ac3-b322-4502-966c-c0d7bc581a1d
+
+	column skill
+		dataType: string
+		lineageTag: 0ab1c063-9903-480f-8f42-67583cd3ba70
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: job_skills[skill]
+
+	partition my_skills = calculated
+		mode: import
+		source = DISTINCT(job_skills[skill])
+
