@@ -34,6 +34,10 @@ class Cleaning(unittest.TestCase):
         self.assertEqual(c.min_years("at least 2 years"), 2)
         self.assertEqual(c.min_years("8 or more years in SaaS"), 8)
         self.assertIsNone(c.min_years("Founded 12 years ago"))
+        self.assertEqual(c.min_years("hands-on time (1–2 years) with agents. 8+ years of software engineering"), 8)
+        self.assertEqual(c.min_years("8 to 10 years overall, 2+ years in SQL"), 8)
+        self.assertEqual(c.min_years("3 - 6 years of experience"), 3)
+        self.assertEqual(c.min_years("We bring 15+ years in business. You need 1-3 years of experience"), 1)
 
     def test_places(self):
         self.assertFalse(c.in_india("Indianapolis, Indiana"))

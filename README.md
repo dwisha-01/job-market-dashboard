@@ -6,8 +6,6 @@ and shows which skills, cities and roles are in demand in India.
 **Question:** which skill should I learn next to match the most open jobs?
 
 ## Key findings (29 December 2026, 118 open data and analyst jobs)
-- **Experience is the main barrier.** Of the 110 jobs that state a number, 20% accept 2 years or less and 55% want 5 or more.
-  Students should look at internships and roles asking for 1 to 2 years, not only "fresher" jobs.
 - **SQL, Python and statistics come first for data analysts.** They appear in 86%, 76% and 71% of the 21 data analyst jobs
   that list skills. AWS appears in none of them, but in 62% of data engineer jobs, so analysts can leave cloud for later.
 - **Bengaluru leads.** It has 74 of the 118 jobs, followed by Delhi NCR with 15.
@@ -29,6 +27,7 @@ streamlit run app.py
 - "Excel", "R" and "Go" have their own rules, so "excel in this role" isn't counted as a skill.
 - A skill found in 80% or more of one company's postings is treated as "About us" text and removed for that company.
 - If a job board fails, its jobs keep their last status instead of being marked closed.
+- If a posting gives several numbers of years, the largest minimum is used. "8+ years overall, 1-2 years with AI" counts as 8.
 - Role, level and years of experience are inferred from text by rules, so some will be wrong.
 
 - A skill is called growing or fading only if the gap between recent and older postings passes a 95% test

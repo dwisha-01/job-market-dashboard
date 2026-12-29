@@ -93,9 +93,23 @@ def classify_role(title):
 
 
 def min_years(text):
-    """Lowest number of years asked for, from the first mention in the posting."""
-    hits = [m for p in EXPERIENCE for m in p.finditer(text) if int(m.group(1)) <= 20]
-    return int(min(hits, key=lambda m: m.start()).group(1)) if hits else None
+    """Years of experience a posting asks for: the largest minimum it mentions.
+
+    Postings often ask for "8+ years overall" and "1-2 years with AI", so the first number can mislead.
+    A company describing its own age ("15+ years in business") is skipped.
+    """
+    found = set()
+    for pattern in EXPERIENCE:
+        for m in pattern.finditer(text):
+            if m.start() and text[m.start() - 1] in "0123456789-\u2013\u2014":
+                continue  # the upper end of a range such as 3-6 years
+            if re.search(r"\d\s*(?:to|-|\u2013|\u2014)\s*$", text[max(0, m.start() - 6):m.start()]):
+                continue
+            if re.match(r"\s*(?:ago|old|in business|of history|of heritage|running)", text[m.end():], re.I):
+                continue
+            if int(m.group(1)) <= 20:
+                found.add(int(m.group(1)))
+    return max(found) if found else None
 
 
 def classify_level(title, years):

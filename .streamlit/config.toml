@@ -1,3 +1,19 @@
+[server]
+enableStaticServing = true
+
 [theme]
 base = "light"
-primaryColor = "#2a78d6"
+primaryColor = "#3d4fb8"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef0fa"
+textColor = "#1c2340"
+borderColor = "#cdd2ea"
+baseRadius = "4px"
+font = "Anek Latin"
+headingFont = "Anek Latin"
+
+[[theme.fontFaces]]
+family = "Anek Latin"
+url = "app/static/AnekLatin.woff2"
+weight = "100 800"
+style = "normal"
