@@ -7,7 +7,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from analysis import OLDER_DAYS, RECENT_DAYS, match_jobs, open_on, skill_trend, steady_companies
+from analysis import (OLDER_DAYS, RECENT_DAYS, match_jobs, open_on, skill_trend, skills_by_role,
+                      steady_companies)
 
 DB = Path(os.environ.get("JOBS_DB", Path(__file__).parent / "data" / "jobs.db"))
 BLUE, RED, GRAY = "#2a78d6", "#d64545", "#a3a3a0"
@@ -112,6 +113,21 @@ with overview:
     with b:
         st.subheader("Open jobs by company")
         bars(now.company.value_counts().head(10), "jobs")
+    st.subheader("Years of experience asked for")
+    stated = now.min_years.dropna()
+    if stated.empty:
+        st.info("None of these jobs state a number of years.")
+    else:
+        st.caption(f"Of the {len(stated):,} open jobs that state a number, {(stated <= 2).mean():.0%} accept 2 years "
+                   f"or less and {(stated >= 5).mean():.0%} want 5 or more.")
+        years_asked = stated.clip(upper=10).astype(int).value_counts().reindex(range(11), fill_value=0)
+        fig = go.Figure(go.Bar(
+            x=[str(y) if y < 10 else "10+" for y in years_asked.index], y=years_asked.values,
+            marker=dict(color=BLUE, cornerradius=4), text=years_asked.values, textposition="outside",
+            cliponaxis=False, hovertemplate="%{x} years: %{y} jobs<extra></extra>"))
+        fig.update_layout(height=280, margin=dict(l=0, r=16, t=16, b=8), bargap=0.35, yaxis=dict(visible=False),
+                          xaxis=dict(type="category", title="Minimum years"))
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
     st.subheader("Open jobs over time")
     days = sorted(runs.run_date.unique())
     if len(days) < 3:
@@ -133,6 +149,18 @@ with skill_tab:
         bars(listed.skill.value_counts().head(15) / with_skills * 100, "of jobs", "%")
     else:
         st.info("None of these jobs name a tracked skill.")
+    share, counts = skills_by_role(now, skills)
+    if len(counts) > 1:
+        st.subheader("Skills by role")
+        st.caption("Share of each role's jobs that ask for the skill. The number under each role is how many jobs "
+                   "that is based on, so treat small groups with care.")
+        fig = go.Figure(go.Heatmap(
+            z=share.values, x=[f"{r}<br>{n} jobs" for r, n in counts.items()], y=share.index,
+            colorscale=[[0, "#f3f7fd"], [1, "#79aeee"]], zmin=0, zmax=100, showscale=False, xgap=2, ygap=2,
+            texttemplate="%{z:.0f}%", textfont=dict(color="#1f1f1f"), hovertemplate="%{y} in %{x}: %{z:.0f}%<extra></extra>"))
+        fig.update_layout(height=80 + 34 * len(share), margin=dict(l=0, r=0, t=8, b=8),
+                          yaxis=dict(autorange="reversed", ticksuffix="  "), xaxis=dict(side="top"))
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
 with trend_tab:
     trend, n_new, n_old = skill_trend(view, skills[skills.job_id.isin(view.job_id)], last_run)

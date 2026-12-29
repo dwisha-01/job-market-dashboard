@@ -298,6 +298,48 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "job_skills.skill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_skills",
+			          "ConceptualProperty": "skill"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Skill": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "jobs.role_skill_share_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "jobs",
+			          "ConceptualProperty": "Role Skill Share %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  }
 			}

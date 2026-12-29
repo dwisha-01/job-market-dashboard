@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "skills_b2",
   "position": {
-    "x": 648,
-    "y": 160,
+    "x": 24,
+    "y": 462,
     "z": 1000,
-    "height": 544,
-    "width": 608,
+    "height": 242,
+    "width": 540,
     "tabOrder": 1000
   },
   "visual": {
@@ -226,7 +226,7 @@
                         }
                       }
                     ],
-                    "Top": 10
+                    "Top": 6
                   }
                 }
               },

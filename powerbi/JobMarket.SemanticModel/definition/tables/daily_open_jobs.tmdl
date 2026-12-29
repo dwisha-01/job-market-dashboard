@@ -1,10 +1,10 @@
 table daily_open_jobs
-	lineageTag: 0bcd97f1-5b09-4d8f-93f2-951955c51fcf
+	lineageTag: c5ab5b21-1f1a-4aa3-baed-52bc533dcd8e
 
 	column date
 		dataType: dateTime
 		formatString: dd mmm yyyy
-		lineageTag: 81cf9e3b-79e1-4da7-889d-3b95457ca32a
+		lineageTag: 58c41440-f7dc-4620-821b-973efdc8f90e
 		summarizeBy: none
 		sourceColumn: date
 
@@ -12,13 +12,13 @@ table daily_open_jobs
 
 	column role
 		dataType: string
-		lineageTag: 16563f34-14c2-41b4-b639-e999da44dcc1
+		lineageTag: a7c39753-efde-43eb-aa90-3a74caddff72
 		summarizeBy: none
 		sourceColumn: role
 
 	column open_jobs
 		dataType: int64
-		lineageTag: dff51ffe-28ef-452f-a22d-742d402ed3fb
+		lineageTag: e76e594b-aa08-40fd-beb0-d93af17fe40c
 		summarizeBy: none
 		sourceColumn: open_jobs
 

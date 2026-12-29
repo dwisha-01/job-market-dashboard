@@ -70,6 +70,13 @@ class Analysis(unittest.TestCase):
         got = analysis.skill_trend(jobs, skills, "2026-12-28")[0].set_index("skill")
         self.assertEqual(got.signal["dbt"], "No clear change")
 
+    def test_skills_by_role(self):
+        jobs = pd.DataFrame({"job_id": [1, 2, 3], "role": ["A", "A", "B"]})
+        skills = pd.DataFrame([(1, "SQL"), (2, "SQL"), (2, "R"), (3, "R")], columns=["job_id", "skill"])
+        share, counts = analysis.skills_by_role(jobs, skills)
+        self.assertEqual(counts.to_dict(), {"A": 2, "B": 1})
+        self.assertEqual((share.loc["SQL", "A"], share.loc["R", "A"], share.loc["SQL", "B"]), (100, 50, 0))
+
     def test_match(self):
         jobs = pd.DataFrame({"job_id": [1]})
         skills = pd.DataFrame({"job_id": [1, 1], "skill": ["SQL", "Tableau"]})

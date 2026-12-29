@@ -5,8 +5,8 @@
     "x": 24,
     "y": 160,
     "z": 1000,
-    "height": 544,
-    "width": 608,
+    "height": 290,
+    "width": 540,
     "tabOrder": 1000
   },
   "visual": {
@@ -139,7 +139,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share of jobs asking for each skill (top 15)'"
+                  "Value": "'Share of jobs asking for each skill (top 10)'"
                 }
               }
             },
@@ -226,7 +226,7 @@
                         }
                       }
                     ],
-                    "Top": 15
+                    "Top": 10
                   }
                 }
               },

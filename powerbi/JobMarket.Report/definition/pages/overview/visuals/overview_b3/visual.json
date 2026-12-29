@@ -10,7 +10,7 @@
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
@@ -24,11 +24,11 @@
                       "Entity": "jobs"
                     }
                   },
-                  "Property": "level"
+                  "Property": "years_asked"
                 }
               },
-              "queryRef": "jobs.level",
-              "nativeQueryRef": "level",
+              "queryRef": "jobs.years_asked",
+              "nativeQueryRef": "years_asked",
               "active": true
             }
           ]
@@ -56,16 +56,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
                     "Entity": "jobs"
                   }
                 },
-                "Property": "Open Jobs"
+                "Property": "years_asked"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -139,7 +139,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open jobs by level'"
+                  "Value": "'Open jobs by minimum years of experience asked for'"
                 }
               }
             },

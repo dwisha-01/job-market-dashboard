@@ -106,6 +106,26 @@
                   "Value": "false"
                 }
               }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -125,7 +145,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'All open jobs over time (fills in as days are collected)'"
+                  "Value": "'All open jobs per day, companies tracked since day one'"
                 }
               }
             },

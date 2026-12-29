@@ -1,9 +1,9 @@
 table my_skills
-	lineageTag: 53441ac3-b322-4502-966c-c0d7bc581a1d
+	lineageTag: 4888612f-c323-4c5f-8b84-a848b97d8b59
 
 	column skill
 		dataType: string
-		lineageTag: 0ab1c063-9903-480f-8f42-67583cd3ba70
+		lineageTag: 93a42474-1232-4fa3-8de8-92658153b63c
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: job_skills[skill]

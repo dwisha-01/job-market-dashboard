@@ -67,6 +67,14 @@ def steady_companies(runs):
     return set(runs[runs.run_date == runs.run_date.min()].company)
 
 
+def skills_by_role(jobs, skills, top=12):
+    """Share of each role's jobs asking for the most common skills, and the jobs behind each share."""
+    s = skills.merge(jobs[["job_id", "role"]], on="job_id")
+    counts = s.groupby("role").job_id.nunique().sort_values(ascending=False)
+    share = 100 * s.groupby(["skill", "role"]).size().unstack(fill_value=0) / counts
+    return share.reindex(index=s.skill.value_counts().head(top).index, columns=counts.index), counts
+
+
 def match_jobs(jobs, skills, mine):
     """How much of each job's listed skills you have, and what is missing."""
     s = skills[skills.job_id.isin(jobs.job_id)].assign(have=lambda d: d.skill.isin(mine))

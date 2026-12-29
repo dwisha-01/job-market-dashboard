@@ -11,8 +11,8 @@ If the project folder moves, or on another computer: **Transform data > Edit par
 - `skill_trend` and `daily_open_jobs` are calculated in Python (`analysis.py`).
 
 ## Pages
-1. **Market overview:** open jobs by city, company and level, and the daily trend.
-2. **Skills:** share of jobs asking for each skill, and which skill to learn next.
+1. **Market overview:** open jobs by city, company and years of experience asked for, and the daily trend.
+2. **Skills:** share of jobs asking for each skill, overall and by role, and which skill to learn next.
 3. **Growing or fading:** each skill's share in the last 30 days against 31 to 120 days ago.
 4. **Where to apply:** jobs from the last 90 days asking for 2 years or less, ranked by skill match.
 

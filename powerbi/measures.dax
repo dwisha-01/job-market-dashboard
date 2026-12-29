@@ -53,8 +53,18 @@ Change Size = MAXX(skill_trend, ABS(skill_trend[change]))
 
 Last Updated = "Data as of " & FORMAT(MAX(jobs[last_seen]), "d mmm yyyy")
 
-// Calculated column on jobs
+Role Skill Share % =
+VAR _Jobs = CALCULATE([Jobs With Skill], REMOVEFILTERS(job_skills[skill]))
+RETURN IF(_Jobs > 0, DIVIDE([Jobs With Skill] + 0, _Jobs))
+
+Accept 2 Years Or Less % = DIVIDE(CALCULATE([Open Jobs], jobs[years_order] <= 2) + 0, CALCULATE([Open Jobs], jobs[years_order] < 99))
+
+// Calculated columns on jobs
 fits_beginner = IF(jobs[is_open] = 1 && jobs[level] <> "Senior" && (ISBLANK(jobs[min_years]) || jobs[min_years] <= 2) && jobs[posted_date] >= MAX(jobs[last_seen]) - 90, "Yes", "No")
+
+years_order = IF(ISBLANK(jobs[min_years]), 99, MIN(jobs[min_years], 10))
+
+years_asked = IF(ISBLANK(jobs[min_years]), "Not stated", IF(jobs[min_years] >= 10, "10+", FORMAT(jobs[min_years], "0")))
 
 // Calculated table
 my_skills = DISTINCT(job_skills[skill])

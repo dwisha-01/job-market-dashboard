@@ -1,29 +1,29 @@
 table jobs
-	lineageTag: 96c5bdea-86e8-4081-9bac-f091e2ea7db9
+	lineageTag: 22517d39-6929-4561-a594-6546be0ec084
 
 	measure 'Open Jobs' = CALCULATE(COUNTROWS(jobs), jobs[is_open] = 1)
 		formatString: #,0
-		lineageTag: e9dd0a5e-0a8c-44d6-b5b9-95297092e928
+		lineageTag: baf7bfb4-6664-4944-882c-0440b62a5a90
 
 	measure 'Fresher Jobs' = CALCULATE([Open Jobs], jobs[level] = "Fresher")
 		formatString: #,0
-		lineageTag: fc8a582b-1cbc-44ea-a0a8-4b1808dcaab0
+		lineageTag: 0f5374b1-79b9-49d1-8393-a65b0d157c78
 
 	measure 'Fresher %' = DIVIDE([Fresher Jobs] + 0, [Open Jobs])
 		formatString: 0.0%
-		lineageTag: 7ce2b546-3b08-4c65-84f0-c81bdc1f93d1
+		lineageTag: c65a7c78-0be3-4b68-a927-eb68f3b84c2d
 
 	measure 'Companies Hiring' = CALCULATE(DISTINCTCOUNT(jobs[company]), jobs[is_open] = 1)
 		formatString: #,0
-		lineageTag: d6cf7ddc-2aaa-4270-b9f5-5027a606ac1c
+		lineageTag: 5aa019c0-f375-4614-b34c-c4ffaeee6dc5
 
 	measure 'Jobs With Skill' = CALCULATE(DISTINCTCOUNT(job_skills[job_id]), jobs[is_open] = 1)
 		formatString: #,0
-		lineageTag: b68f3db2-c944-4531-9604-ea68ebf7ad7a
+		lineageTag: 8345ea7c-d431-4d3e-a0b8-0eb1f3ad12bf
 
 	measure 'Skill Share %' = DIVIDE([Jobs With Skill], CALCULATE([Jobs With Skill], REMOVEFILTERS(job_skills[skill])))
 		formatString: 0%
-		lineageTag: 9c5a6789-db92-499e-a116-c99166c35244
+		lineageTag: abf42ebf-b8e3-4f9f-8bb8-f4dbc6fef002
 
 	measure 'Extra Jobs If Learned' =
 			VAR _Level = 0.6
@@ -43,7 +43,7 @@ table jobs
 			    )
 			)
 		formatString: #,0
-		lineageTag: f4e0adfe-c4ff-44f0-8783-8e129965c86f
+		lineageTag: ea96f4f4-614f-4ed7-ae58-08323026bcee
 
 	measure 'Skill Match %' =
 			VAR _Mine = VALUES(my_skills[skill])
@@ -51,7 +51,7 @@ table jobs
 			VAR _Have = CALCULATE(COUNTROWS(job_skills), KEEPFILTERS(TREATAS(_Mine, job_skills[skill])))
 			RETURN IF(HASONEVALUE(jobs[job_id]) && _Needed > 0, DIVIDE(_Have + 0, _Needed))
 		formatString: 0%
-		lineageTag: 935f02d0-a215-4a9b-b302-0b985ae8a58a
+		lineageTag: 810194ad-d493-414e-a44d-c3571fb14aa2
 
 	measure 'Skills To Add' =
 			VAR _Mine = VALUES(my_skills[skill])
@@ -65,66 +65,76 @@ table jobs
 			        IF(COUNTROWS(_Missing) = 0, "Nothing", CONCATENATEX(_Missing, job_skills[skill], ", ", job_skills[skill]))
 			    )
 			)
-		lineageTag: fc897516-83bb-4377-a1de-1554928dab2c
+		lineageTag: 1942769e-b3a5-43b1-a780-96266545d3ff
 
 	measure 'Change Size' = MAXX(skill_trend, ABS(skill_trend[change]))
 		formatString: 0.0
-		lineageTag: 8d96637a-8ba6-4085-bec3-0d5b1e0492be
+		lineageTag: 0ea5dee5-e5d7-43af-9ff8-01fad38315ce
 
 	measure 'Last Updated' = "Data as of " & FORMAT(MAX(jobs[last_seen]), "d mmm yyyy")
-		lineageTag: 811f2e68-169c-4e25-93d8-8f26f3cad942
+		lineageTag: 4ef43499-ed2e-40f6-ba02-25b20a03260f
+
+	measure 'Role Skill Share %' =
+			VAR _Jobs = CALCULATE([Jobs With Skill], REMOVEFILTERS(job_skills[skill]))
+			RETURN IF(_Jobs > 0, DIVIDE([Jobs With Skill] + 0, _Jobs))
+		formatString: 0%
+		lineageTag: 1e61ebba-7736-4225-8109-d2468eaf3256
+
+	measure 'Accept 2 Years Or Less %' = DIVIDE(CALCULATE([Open Jobs], jobs[years_order] <= 2) + 0, CALCULATE([Open Jobs], jobs[years_order] < 99))
+		formatString: 0%
+		lineageTag: 2f711fe1-14c7-412a-98ea-9209ef55dbd4
 
 	column fits_beginner = IF(jobs[is_open] = 1 && jobs[level] <> "Senior" && (ISBLANK(jobs[min_years]) || jobs[min_years] <= 2) && jobs[posted_date] >= MAX(jobs[last_seen]) - 90, "Yes", "No")
 		dataType: string
-		lineageTag: 191f3122-a896-48c9-8956-eba9bd33b402
+		lineageTag: 66a6a068-dab7-43a7-b99f-5830f8b79333
 		summarizeBy: none
 
 	column job_id
 		dataType: string
-		lineageTag: 9d25e464-fd2b-48b9-adea-effe500ceada
+		lineageTag: 199ac2a9-8741-443b-82de-69f34793b3c9
 		summarizeBy: none
 		sourceColumn: job_id
 
 	column company
 		dataType: string
-		lineageTag: 96de3995-f24b-418a-acc8-bc6736dce7eb
+		lineageTag: 4ba2ce28-a5cd-4a2c-a090-95333582a062
 		summarizeBy: none
 		sourceColumn: company
 
 	column title
 		dataType: string
-		lineageTag: 89f1c28a-e816-4d2b-b9df-afbf858d7d1b
+		lineageTag: ef3038f9-97a1-447d-a97d-d01768a76dab
 		summarizeBy: none
 		sourceColumn: title
 
 	column role
 		dataType: string
-		lineageTag: c37d2327-2c8f-4736-9d58-05ebf0309795
+		lineageTag: 1cbbc834-62c9-4ac9-9f1f-26a41d7740ef
 		summarizeBy: none
 		sourceColumn: role
 
 	column city
 		dataType: string
-		lineageTag: bed68d25-28d4-45be-a5dd-947cecdcf120
+		lineageTag: e006f089-5d58-484a-b0f2-08c0a2f5b1ad
 		summarizeBy: none
 		sourceColumn: city
 
 	column level
 		dataType: string
-		lineageTag: bfdcb036-6a33-4981-824f-93594edd0e8f
+		lineageTag: b4df8fe6-554b-422b-a696-12b8a19b52ad
 		summarizeBy: none
 		sourceColumn: level
 
 	column min_years
 		dataType: int64
-		lineageTag: 246c2f0c-4999-4620-b50d-d3371659f42f
+		lineageTag: 8646d9f1-6593-4f83-af74-385f8bb4ac63
 		summarizeBy: none
 		sourceColumn: min_years
 
 	column posted_date
 		dataType: dateTime
 		formatString: dd mmm yyyy
-		lineageTag: e15d8e58-da37-4bf1-8b6b-1f3234c065a8
+		lineageTag: d8730491-c319-4f61-88b0-0f343ce8a486
 		summarizeBy: none
 		sourceColumn: posted_date
 
@@ -133,7 +143,7 @@ table jobs
 	column first_seen
 		dataType: dateTime
 		formatString: dd mmm yyyy
-		lineageTag: 04536260-b443-4c15-8456-d9a700cf01b0
+		lineageTag: 6374d133-82f8-44c9-b137-9b2ec06a1a25
 		summarizeBy: none
 		sourceColumn: first_seen
 
@@ -142,7 +152,7 @@ table jobs
 	column last_seen
 		dataType: dateTime
 		formatString: dd mmm yyyy
-		lineageTag: 14000c93-6a1f-44d3-8cc0-accfcc60b624
+		lineageTag: a448521b-b520-480c-a7e9-69853c1d6c32
 		summarizeBy: none
 		sourceColumn: last_seen
 
@@ -150,16 +160,27 @@ table jobs
 
 	column is_open
 		dataType: int64
-		lineageTag: a8fe9025-a350-42ad-9a3b-81de3afdeba4
+		lineageTag: 51231d18-b3a2-4785-b9e0-3d8518fb638c
 		summarizeBy: none
 		sourceColumn: is_open
 
 	column url
 		dataType: string
-		lineageTag: f9c753ed-d2b6-480c-9257-efa847bc3c0a
+		lineageTag: 013e2f29-2bf4-49d0-8314-53859c81b6cb
 		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: url
+
+	column years_order = IF(ISBLANK(jobs[min_years]), 99, MIN(jobs[min_years], 10))
+		dataType: int64
+		lineageTag: 934138b6-e245-4322-8ed6-315b1a4e070b
+		summarizeBy: none
+
+	column years_asked = IF(ISBLANK(jobs[min_years]), "Not stated", IF(jobs[min_years] >= 10, "10+", FORMAT(jobs[min_years], "0")))
+		dataType: string
+		lineageTag: 7a435370-e556-4bc2-b52e-f4dce5543ebc
+		summarizeBy: none
+		sortByColumn: years_order
 
 	partition jobs = m
 		mode: import

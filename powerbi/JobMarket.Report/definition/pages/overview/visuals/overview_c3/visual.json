@@ -24,11 +24,11 @@
                       "Entity": "jobs"
                     }
                   },
-                  "Property": "Fresher %"
+                  "Property": "Accept 2 Years Or Less %"
                 }
               },
-              "queryRef": "jobs.Fresher %",
-              "nativeQueryRef": "Fresher %"
+              "queryRef": "jobs.Accept 2 Years Or Less %",
+              "nativeQueryRef": "Accept 2 Years Or Less %"
             }
           ]
         }
@@ -76,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Fresher-level jobs'"
+                  "Value": "'Accept 2 years or less'"
                 }
               }
             },
