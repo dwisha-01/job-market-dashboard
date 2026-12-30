@@ -259,11 +259,15 @@ with overview:
         st.info("The trend appears after three days of collection.")
     else:
         steady = view[view.company.isin(steady_companies(runs))]
+        st.caption(f"Counts the {len(steady_companies(runs))} companies collected since {pd.Timestamp(days[0]):%d %b}, "
+                   "so adding a company later doesn't look like growth. Your filters apply here too.")
+        ticks = dict(tickvals=pd.to_datetime(days)) if len(days) <= 10 else dict(nticks=10)
         count = [len(open_on(steady, d, last_run)) for d in days]
-        fig = go.Figure(go.Scatter(x=pd.to_datetime(days), y=count, mode="lines", line=dict(color=INDIGO, width=3),
+        fig = go.Figure(go.Scatter(x=pd.to_datetime(days), y=count, mode="lines+markers", line=dict(color=INDIGO, width=3),
+                                   marker=dict(size=9),
                                    hovertemplate="%{x|%d %b}: %{y:,} open jobs<extra></extra>"))
         show(fig, "over_time", 300, hovermode="x", yaxis=dict(rangemode="tozero", gridcolor="#e3e6f3"),
-             xaxis=dict(showgrid=False, tickformat="%d %b"))
+             xaxis=dict(showgrid=False, tickformat="%d %b", **ticks))
 
 with skill_tab:
     st.subheader("Skills asked for most")
