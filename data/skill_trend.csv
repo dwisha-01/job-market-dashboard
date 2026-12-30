@@ -1,78 +1,78 @@
 skill,recent_pct,older_pct,change,mentions,signal,role
-Java,39.5,27.3,12.2,90,No clear change,All tracked roles
-C++,12.8,4.4,8.4,20,Growing,All tracked roles
-C#,11.6,3.9,7.7,18,No clear change,All tracked roles
-Python,57.0,51.2,5.8,154,No clear change,All tracked roles
-Docker,22.1,17.1,5.0,54,No clear change,All tracked roles
-CI/CD,34.9,31.2,3.7,94,No clear change,All tracked roles
-Spring Boot,9.3,5.9,3.4,20,No clear change,All tracked roles
-Linux,15.1,12.2,2.9,38,No clear change,All tracked roles
-Kubernetes,33.7,31.7,2.0,94,No clear change,All tracked roles
-Kafka,12.8,11.2,1.6,34,No clear change,All tracked roles
-Excel,5.8,4.4,1.4,14,No clear change,All tracked roles
-Terraform,18.6,17.6,1.0,52,No clear change,All tracked roles
-Airflow,4.7,3.9,0.7,12,No clear change,All tracked roles
-LLMs,26.7,26.3,0.4,77,No clear change,All tracked roles
-Go,23.3,22.9,0.3,67,No clear change,All tracked roles
-Jira,3.5,3.4,0.1,10,No clear change,All tracked roles
-Elasticsearch,5.8,5.9,-0.0,17,No clear change,All tracked roles
-Databricks,5.8,5.9,-0.0,17,No clear change,All tracked roles
-REST APIs,15.1,15.1,-0.0,44,No clear change,All tracked roles
-JavaScript,16.3,16.6,-0.3,48,No clear change,All tracked roles
-SQL,31.4,31.7,-0.3,92,No clear change,All tracked roles
-Power BI,2.3,3.9,-1.6,10,No clear change,All tracked roles
-Jenkins,3.5,5.4,-1.9,14,No clear change,All tracked roles
-MySQL,9.3,11.7,-2.4,32,No clear change,All tracked roles
-Snowflake,5.8,8.3,-2.5,22,No clear change,All tracked roles
-Tableau,2.3,4.9,-2.6,12,No clear change,All tracked roles
+Java,38.6,27.1,11.5,89,No clear change,All tracked roles
+C++,12.5,4.4,8.1,20,Growing,All tracked roles
+C#,11.4,3.4,7.9,17,No clear change,All tracked roles
+Python,58.0,51.7,6.2,156,No clear change,All tracked roles
+Docker,21.6,17.2,4.3,54,No clear change,All tracked roles
+Spring Boot,9.1,5.9,3.2,20,No clear change,All tracked roles
+Linux,14.8,11.8,3.0,37,No clear change,All tracked roles
+CI/CD,34.1,31.5,2.6,94,No clear change,All tracked roles
+Jira,5.7,3.4,2.2,12,No clear change,All tracked roles
+REST APIs,17.0,15.3,1.8,46,No clear change,All tracked roles
+Terraform,19.3,17.7,1.6,53,No clear change,All tracked roles
+JavaScript,18.2,16.7,1.4,50,No clear change,All tracked roles
+Kafka,12.5,11.3,1.2,34,No clear change,All tracked roles
+Excel,5.7,4.4,1.2,14,No clear change,All tracked roles
+Kubernetes,33.0,32.0,0.9,94,No clear change,All tracked roles
+SQL,33.0,32.0,0.9,94,No clear change,All tracked roles
+Go,22.7,22.2,0.6,65,No clear change,All tracked roles
+Airflow,4.5,3.9,0.6,12,No clear change,All tracked roles
+Elasticsearch,5.7,5.9,-0.2,17,No clear change,All tracked roles
+Databricks,5.7,5.9,-0.2,17,No clear change,All tracked roles
+LLMs,26.1,26.6,-0.5,77,No clear change,All tracked roles
+Power BI,2.3,3.9,-1.7,10,No clear change,All tracked roles
+Jenkins,3.4,5.4,-2.0,14,No clear change,All tracked roles
+Snowflake,5.7,8.4,-2.7,22,No clear change,All tracked roles
+MySQL,9.1,11.8,-2.7,32,No clear change,All tracked roles
+Tableau,2.3,4.9,-2.7,12,No clear change,All tracked roles
+ETL,5.7,8.4,-2.7,22,No clear change,All tracked roles
+AWS,43.2,46.3,-3.1,132,No clear change,All tracked roles
+Redis,11.4,15.3,-3.9,41,No clear change,All tracked roles
 Redshift,0.0,3.9,-3.9,8,No clear change,All tracked roles
-Redis,11.6,15.6,-4.0,42,No clear change,All tracked roles
-AWS,41.9,45.9,-4.0,130,No clear change,All tracked roles
-Git,7.0,11.2,-4.2,29,No clear change,All tracked roles
-Spark,5.8,10.2,-4.4,26,No clear change,All tracked roles
-Node.js,9.3,13.7,-4.4,36,No clear change,All tracked roles
-ETL,3.5,8.3,-4.8,20,No clear change,All tracked roles
-TypeScript,8.1,13.2,-5.0,34,No clear change,All tracked roles
-MongoDB,7.0,12.2,-5.2,31,No clear change,All tracked roles
-React,8.1,14.6,-6.5,37,No clear change,All tracked roles
-Pandas,0.0,6.8,-6.8,14,Fading,All tracked roles
-BigQuery,1.2,8.8,-7.6,19,Fading,All tracked roles
-Machine Learning,3.5,11.2,-7.7,26,Fading,All tracked roles
-PostgreSQL,9.3,17.1,-7.8,43,No clear change,All tracked roles
-Statistics,4.7,12.7,-8.0,30,Fading,All tracked roles
-Azure,16.3,27.8,-11.5,71,No clear change,All tracked roles
-GCP,22.1,36.6,-14.5,94,Fading,All tracked roles
-Python,58.5,41.4,17.0,101,Growing,Software Engineer
-Java,50.8,34.9,15.9,86,No clear change,Software Engineer
-C++,16.9,5.9,11.0,20,Growing,Software Engineer
-C#,15.4,4.6,10.8,17,No clear change,Software Engineer
-Docker,27.7,17.1,10.6,44,No clear change,Software Engineer
-CI/CD,41.5,33.6,8.0,78,No clear change,Software Engineer
-REST APIs,20.0,12.5,7.5,32,No clear change,Software Engineer
-Spring Boot,12.3,7.2,5.1,19,No clear change,Software Engineer
-Linux,20.0,15.1,4.9,36,No clear change,Software Engineer
-Kafka,16.9,12.5,4.4,30,No clear change,Software Engineer
-LLMs,26.2,21.7,4.4,50,No clear change,Software Engineer
-Spark,7.7,3.3,4.4,10,No clear change,Software Engineer
-JavaScript,20.0,17.8,2.2,40,No clear change,Software Engineer
-AWS,50.8,48.7,2.1,107,No clear change,Software Engineer
-MySQL,12.3,10.5,1.8,24,No clear change,Software Engineer
-Git,9.2,7.9,1.3,18,No clear change,Software Engineer
-Kubernetes,41.5,40.8,0.7,89,No clear change,Software Engineer
-SQL,16.9,17.1,-0.2,37,No clear change,Software Engineer
-Elasticsearch,7.7,7.9,-0.2,17,No clear change,Software Engineer
-Terraform,21.5,22.4,-0.8,48,No clear change,Software Engineer
-Go,29.2,30.3,-1.0,65,No clear change,Software Engineer
-MongoDB,9.2,11.8,-2.6,24,No clear change,Software Engineer
-Jenkins,4.6,7.2,-2.6,14,No clear change,Software Engineer
-Machine Learning,4.6,8.6,-3.9,16,No clear change,Software Engineer
-Snowflake,1.5,5.9,-4.4,10,No clear change,Software Engineer
-ETL,1.5,5.9,-4.4,10,No clear change,Software Engineer
-React,9.2,15.1,-5.9,29,No clear change,Software Engineer
-Node.js,12.3,18.4,-6.1,36,No clear change,Software Engineer
-PostgreSQL,10.8,17.1,-6.3,33,No clear change,Software Engineer
-BigQuery,1.5,7.9,-6.4,13,No clear change,Software Engineer
-Redis,13.8,21.1,-7.2,41,No clear change,Software Engineer
-Azure,20.0,27.6,-7.6,55,No clear change,Software Engineer
-TypeScript,9.2,17.8,-8.5,33,No clear change,Software Engineer
-GCP,27.7,38.8,-11.1,77,No clear change,Software Engineer
+Git,6.8,11.3,-4.5,29,No clear change,All tracked roles
+Spark,5.7,10.3,-4.7,26,No clear change,All tracked roles
+Node.js,9.1,13.8,-4.7,36,No clear change,All tracked roles
+TypeScript,8.0,13.3,-5.3,34,No clear change,All tracked roles
+MongoDB,6.8,12.3,-5.5,31,No clear change,All tracked roles
+React,8.0,14.8,-6.8,37,No clear change,All tracked roles
+Pandas,0.0,6.9,-6.9,14,Fading,All tracked roles
+BigQuery,1.1,8.9,-7.7,19,Fading,All tracked roles
+Machine Learning,3.4,11.3,-7.9,26,Fading,All tracked roles
+PostgreSQL,9.1,17.2,-8.2,43,No clear change,All tracked roles
+Statistics,4.5,12.8,-8.3,30,Fading,All tracked roles
+Azure,18.2,28.1,-9.9,73,No clear change,All tracked roles
+GCP,23.9,36.9,-13.1,96,No clear change,All tracked roles
+Python,59.7,42.0,17.7,103,Growing,Software Engineer
+Java,49.3,34.7,14.6,85,No clear change,Software Engineer
+C#,14.9,4.0,10.9,16,No clear change,Software Engineer
+C++,16.4,6.0,10.4,20,Growing,Software Engineer
+REST APIs,22.4,12.7,9.7,34,No clear change,Software Engineer
+Docker,26.9,17.3,9.5,44,No clear change,Software Engineer
+CI/CD,40.3,34.0,6.3,78,No clear change,Software Engineer
+Linux,19.4,14.7,4.7,35,No clear change,Software Engineer
+Spring Boot,11.9,7.3,4.6,19,No clear change,Software Engineer
+JavaScript,22.4,18.0,4.4,42,No clear change,Software Engineer
+Spark,7.5,3.3,4.1,10,No clear change,Software Engineer
+Kafka,16.4,12.7,3.8,30,No clear change,Software Engineer
+LLMs,25.4,22.0,3.4,50,No clear change,Software Engineer
+AWS,52.2,49.3,2.9,109,No clear change,Software Engineer
+SQL,19.4,17.3,2.1,39,No clear change,Software Engineer
+MySQL,11.9,10.7,1.3,24,No clear change,Software Engineer
+Git,9.0,8.0,1.0,18,No clear change,Software Engineer
+Terraform,22.4,22.7,-0.3,49,No clear change,Software Engineer
+Elasticsearch,7.5,8.0,-0.5,17,No clear change,Software Engineer
+Go,28.4,29.3,-1.0,63,No clear change,Software Engineer
+Kubernetes,40.3,41.3,-1.0,89,No clear change,Software Engineer
+ETL,4.5,6.0,-1.5,12,No clear change,Software Engineer
+Jenkins,4.5,7.3,-2.9,14,No clear change,Software Engineer
+MongoDB,9.0,12.0,-3.0,24,No clear change,Software Engineer
+Machine Learning,4.5,8.7,-4.2,16,No clear change,Software Engineer
+Snowflake,1.5,6.0,-4.5,10,No clear change,Software Engineer
+Azure,22.4,28.0,-5.6,57,No clear change,Software Engineer
+React,9.0,15.3,-6.4,29,No clear change,Software Engineer
+BigQuery,1.5,8.0,-6.5,13,No clear change,Software Engineer
+Node.js,11.9,18.7,-6.7,36,No clear change,Software Engineer
+PostgreSQL,10.4,17.3,-6.9,33,No clear change,Software Engineer
+Redis,13.4,20.7,-7.2,40,No clear change,Software Engineer
+TypeScript,9.0,18.0,-9.0,33,No clear change,Software Engineer
+GCP,29.9,39.3,-9.5,79,No clear change,Software Engineer
